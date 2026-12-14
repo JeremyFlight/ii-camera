@@ -5,9 +5,9 @@
 version: 1.0.0
 apiversion: 4
 architectures: arm64-v8a armeabi-v7a x86 x86_64
-description: ii-camera
+description: Video recording with a choice of frame rate in a view of the app's own (Android: CameraX)
 author: Rubiqa
-license: Specify your license
+license: MIT
 copyright: Copyright (c) 2026 by Rubiqa
 
 # these should not be edited

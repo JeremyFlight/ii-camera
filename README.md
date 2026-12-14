@@ -5,15 +5,15 @@ Video recording for Titanium with a choice of frame rate: a live camera preview 
 Titanium's own camera (`Ti.Media.showCamera`) can't choose the frame rate. At 30 frames a second fast movement, such as a bat swing, falls between frames; at 120 there are four times as many to step through. Because the preview is an ordinary Titanium view, the app's own buttons (record, countdown, frame rate) sit over it.
 
 - Module id: `uk.co.rubiqa.camera`
-- Platforms: iOS (AVFoundation). Android to follow (CameraX).
+- Platforms: iOS (AVFoundation) and Android (CameraX). Android records at 30 fps for now: its 120 (CameraX's high-speed recording, still experimental and on few phones) is to follow, so `isFrameRateSupported(120)` is false there.
 - Licence: MIT
 
 ## Install
 
-Unzip the built module into the app (giving `modules/iphone/uk.co.rubiqa.camera/1.0.0`) and add it to `tiapp.xml`:
+Unzip the built modules into the app (giving `modules/iphone/uk.co.rubiqa.camera/1.0.0` and `modules/android/uk.co.rubiqa.camera/1.0.0`) and add it to `tiapp.xml`:
 
 ```xml
-<module platform="iphone" version="1.0.0">uk.co.rubiqa.camera</module>
+<module version="1.0.0">uk.co.rubiqa.camera</module>
 ```
 
 The app needs `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` in its `tiapp.xml` plist, and should ask for camera and microphone permission (`Ti.Media.requestCameraPermissions`, `Ti.Media.requestAudioRecorderPermissions`) before starting the camera.
@@ -50,7 +50,7 @@ stopButton.addEventListener("click", () => view.stopRecording());
 |---|---|
 | `isFrameRateSupported(fps)` → Boolean | whether the back camera can record 1080p at this frame rate |
 | `frameRateOf(path)` → Number | a video file's frame rate, e.g. 30 or 120 (0 if it can't be read) |
-| `seekExactly(videoPlayer, ms)` → Boolean | moves a `Ti.Media.VideoPlayer` to exactly this time (its own `currentPlaybackTime` goes to the nearest keyframe) |
+| `seekExactly(videoPlayer, ms)` → Boolean | moves a `Ti.Media.VideoPlayer` to exactly this time: its own `currentPlaybackTime` goes to the nearest keyframe (iOS: through its AVPlayer; Android 8+: its MediaPlayer, `SEEK_CLOSEST`). false if it can't |
 | `createCameraView(properties)` | the camera view |
 
 ### Camera view
@@ -87,6 +87,9 @@ stopButton.addEventListener("click", () => view.stopRecording());
 ```
 cd ios
 ti build -p ios --build-only
+
+cd ../android
+ti build -p android --build-only
 ```
 
-The module zip is written to `ios/dist/`.
+The module zips are written to `ios/dist/` and `android/dist/`.

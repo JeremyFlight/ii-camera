@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ti:module xmlns:ti="http://ti.titaniumsdk.com" xmlns:android="http://schemas.android.com/apk/res/android">
-	<!--
-		Similar to tiapp.xml, but contains module/platform specific
-		configuration in <iphone> and <android> sections
-	-->
 	<android xmlns:android="http://schemas.android.com/apk/res/android">
+		<manifest>
+			<!-- Recording video with sound. The app asks for both at run time before starting the camera -->
+			<uses-permission android:name="android.permission.CAMERA"/>
+			<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+			<uses-feature android:name="android.hardware.camera" android:required="false"/>
+		</manifest>
 	</android>
 </ti:module>

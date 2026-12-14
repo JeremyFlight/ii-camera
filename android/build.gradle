@@ -1,5 +1,10 @@
 
 dependencies {
-	// Add the module's library dependencies here.
-	// See:  https://developer.android.com/studio/build/dependencies
+	// CameraX: the camera preview (camera-view's PreviewView) and recording (camera-video's Recorder)
+	def camerax_version = "1.5.1"
+	implementation "androidx.camera:camera-core:${camerax_version}"
+	implementation "androidx.camera:camera-camera2:${camerax_version}"
+	implementation "androidx.camera:camera-lifecycle:${camerax_version}"
+	implementation "androidx.camera:camera-video:${camerax_version}"
+	implementation "androidx.camera:camera-view:${camerax_version}"
 }

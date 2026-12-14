@@ -1,0 +1,19 @@
+#
+# this is your module manifest and used by Titanium
+# during compilation, packaging, distribution, etc.
+#
+version: 1.0.0
+apiversion: 2
+architectures: arm64 x86_64
+mac: true
+description: Video recording with a choice of frame rate (30 or 120 fps at 1080p) in a view of the app's own
+author: Rubiqa
+license: MIT
+copyright: Copyright (c) 2026 by Rubiqa
+
+# these should not be edited
+name: ii-camera
+moduleid: uk.co.rubiqa.camera
+guid: d6ad5528-0871-4c60-89df-23238031b787
+platform: iphone
+minsdk: 14.0.1.GA
